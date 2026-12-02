@@ -1,0 +1,6 @@
+{
+  "name": "四目並べ — 一台で遊ぶ2人対戦ボードゲーム",
+  "description": "一つのデバイスを囲んで2人で対戦できる、直感的で心地よい手触りの四目並べ（コネクトフォー）アプリ。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

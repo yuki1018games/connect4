@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f4f3ef;
+    color: #18181b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes discDrop {
+  0% {
+    transform: translateY(calc(var(--drop-distance, -4) * 116%));
+    animation-timing-function: cubic-bezier(0.32, 0, 0.85, 0.45);
+  }
+  74% {
+    transform: translateY(0%);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  87% {
+    transform: translateY(-7%);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes winDiscEmphasis {
+  0% {
+    transform: scale(0.95);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+  75% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes winRingRipple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes winLineDraw {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes victoryBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes boardWinShake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate3d(-6px, 2px, 0) rotate(-0.75deg);
+  }
+  30% {
+    transform: translate3d(6px, -2px, 0) rotate(0.75deg);
+  }
+  45% {
+    transform: translate3d(-5px, -1px, 0) rotate(-0.5deg);
+  }
+  60% {
+    transform: translate3d(4px, 1px, 0) rotate(0.45deg);
+  }
+  75% {
+    transform: translate3d(-2px, 1px, 0) rotate(-0.2deg);
+  }
+  90% {
+    transform: translate3d(2px, 0, 0) rotate(0.15deg);
+  }
+}
+
+.animate-disc-drop {
+  animation: discDrop var(--drop-duration, 220ms) forwards;
+  will-change: transform;
+}
+
+.animate-win-disc {
+  animation: winDiscEmphasis 420ms cubic-bezier(0.16, 1, 0.3, 1) var(--win-stagger, 150ms) both;
+}
+
+.animate-win-ripple {
+  animation: winRingRipple 750ms cubic-bezier(0.16, 1, 0.3, 1) var(--win-stagger, 160ms) both;
+  will-change: transform, opacity;
+}
+
+.animate-win-line {
+  stroke-dasharray: 1000;
+  animation: winLineDraw 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--win-line-delay, 180ms) both;
+}
+
+.animate-victory-banner {
+  animation: victoryBannerIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-board-win-shake {
+  animation: boardWinShake 450ms cubic-bezier(0.36, 0.07, 0.19, 0.97) var(--win-shake-delay, 160ms) both;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-disc-drop,
+  .animate-win-disc,
+  .animate-win-ripple,
+  .animate-win-line,
+  .animate-victory-banner,
+  .animate-board-win-shake {
+    animation: none !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
